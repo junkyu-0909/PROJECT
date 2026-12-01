@@ -632,7 +632,10 @@ a {
    施针规律和国画背景
 ================================================== */
 
-linear-gradient(
+.feature {
+  position: relative;
+  background:
+    linear-gradient(
   rgba(4, 4, 4, 0.76),
   rgba(4, 4, 4, 0.86)
 ),
