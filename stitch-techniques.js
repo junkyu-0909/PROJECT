@@ -6,8 +6,8 @@ window.XIANG_LOGO_TRACES=[{"w":600,"h":581,"src":"data:image/webp;base64,UklGRla
  if(!assets||document.querySelector('.emb-inline-logo'))return;
  const ns='http://www.w3.org/2000/svg';
  const el=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
- const names=[['鬍毛针','Layered Fur Stitch'],['掺针','Blending Stitch'],['平针','Flat Stitch'],['施针','Scattered Hair Stitch']];
- const selectors=['.craft-feature__text .section-heading','.artisan .artisan-heading','.flat-stitch-title','.feature-text .section-heading'];
+ const names=[['鬍毛针','Layered Fur Stitch'],['掺针','Blending Stitch'],['平针','Flat Stitch'],['游针','Wandering Stitch']];
+ const selectors=['.craft-feature__text .section-heading','.artisan .artisan-heading','.flat-stitch-title','.eye-detail-content .section-heading'];
  const keys=['fur','blend','flat','scatter'];
  selectors.forEach((selector,index)=>{
   const heading=document.querySelector(selector);if(!heading)return;
@@ -21,7 +21,7 @@ window.XIANG_LOGO_TRACES=[{"w":600,"h":581,"src":"data:image/webp;base64,UklGRla
   let frame=0,visible=false,started=false;
   const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{visible=entry.isIntersecting;if(visible&&!started){started=true;play(index);}});},{threshold:.35});observer.observe(box);
   const button=document.querySelector('.craft-step__button[data-stitch="'+keys[index]+'"]');
-  if(button){button.setAttribute('aria-label','前往'+names[index][0]+'介绍');const zh=button.querySelector('h3');if(zh)zh.textContent=names[index][0];button.addEventListener('click',()=>row.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'}));}
+  if(button){button.setAttribute('aria-label','前往'+names[index][0]+'介绍');const zh=button.querySelector('h3');if(zh)zh.textContent=names[index][0];const en=button.querySelector('.craft-step__en');if(en)en.textContent=names[index][1];button.addEventListener('click',()=>row.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'}));}
  function play(index){
   cancelAnimationFrame(frame);const asset=assets[index];
   svg.replaceChildren();svg.setAttribute('viewBox',`-25 -25 ${asset.w+50} ${asset.h+50}`);
