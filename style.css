@@ -1441,3 +1441,50 @@ a {
     animation: none;
   }
 }
+/* 首页占满导航栏下方的一整屏 */
+#home.hero {
+  box-sizing: border-box;
+
+  height: calc(100vh - var(--xiang-header-height, 70px));
+  height: calc(100dvh - var(--xiang-header-height, 70px));
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 32px 0;
+}
+
+/* 大字、图腾、标语作为一个整体居中 */
+#home .hero-container {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#home .hero-title {
+  justify-content: center;
+  align-items: center;
+}
+
+#home .hero-slogan {
+  margin-top: clamp(28px, 5vh, 48px);
+}
+
+/* 矮屏幕上适当缩小，保证首页内容放得下 */
+@media (max-height: 600px) {
+  #home .hero-title__word {
+    width: min(24vw, 30vh);
+    max-height: 30vh;
+  }
+
+  #home .hero-title__pattern {
+    width: min(22vw, 28vh);
+  }
+
+  #home .hero-slogan {
+    margin-top: 20px;
+  }
+}
