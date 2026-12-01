@@ -632,13 +632,10 @@ a {
    施针规律和国画背景
 ================================================== */
 
-.feature {
-  position: relative;
-  background:
-    linear-gradient(
-      rgba(4, 4, 4, 0.88),
-      rgba(4, 4, 4, 0.96)
-    ),
+linear-gradient(
+  rgba(4, 4, 4, 0.76),
+  rgba(4, 4, 4, 0.86)
+),
     url("https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233769/%E9%9B%AA%E9%9C%81_1.webp") center 42% / cover no-repeat;
 
   border-top: 1px solid rgba(183, 154, 86, 0.12);
