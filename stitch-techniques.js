@@ -60,8 +60,8 @@ window.XIANG_LOGO_TRACES=[{"w":600,"h":581,"src":"data:image/webp;base64,UklGRla
   let start,active=0,elapsed=0;
   function pointAt(distance){let low=0,high=route.length-1;while(low<high){const mid=(low+high)>>1;if(route[mid].end<distance)low=mid+1;else high=mid;}const s=route[low],v=Math.max(0,Math.min(1,(distance-s.start)/(s.length||1)))*(s.samples.length-1),i=Math.min(s.samples.length-2,Math.floor(v)),f=v-i,a=s.samples[i],b=s.samples[i+1];return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};}
   function tick(now){
-   if(start===undefined)start=now;const delta=Math.min(50,now-start);start=now;if(visible&&!document.hidden)elapsed+=delta;const t=elapsed;
-   const duration=10000;
+   if(start===undefined)start=now;const delta=now-start;start=now;if(visible&&!document.hidden)elapsed+=delta;const t=elapsed;
+   const duration=6000;
    const f=Math.min(1,t/duration);
    // Short acceleration at either end, constant distance per second in between.
    const ramp=.08,e=f<ramp?f*f/(2*ramp*(1-ramp)):f>1-ramp?1-(1-f)*(1-f)/(2*ramp*(1-ramp)):(f-ramp/2)/(1-ramp),distance=e*total;
