@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "XuanZongTi";
-  src: url("./fonts/XuanZongTi-web.otf") format("opentype");
+  src: url("../fonts/XuanZongTi-web.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -1081,7 +1081,7 @@ a {
   position: absolute;
   inset: -30%;
   background:
-    url("./image/p1logo.svg")
+    url("../image/p1logo.svg")
     center / 330px
     no-repeat;
   opacity: 0.035;
