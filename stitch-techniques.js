@@ -26,28 +26,46 @@ window.XIANG_LOGO_TRACES=[{"w":600,"h":581,"src":"data:image/webp;base64,UklGRla
   svg.append(el('image',{href:asset.src,width:asset.w,height:asset.h,mask:'url(#thread-trace-reveal)'}));
   const paths=asset.paths.map(d=>{const p=el('path',{d,fill:'none',stroke:'white','stroke-width':12,'stroke-linecap':'round','stroke-linejoin':'round'});mask.append(p);const length=p.getTotalLength();p.style.strokeDasharray=length;p.style.strokeDashoffset=length;return {p,length};});
   // A single continuous leading line, with curved links between separate outlines.
-  const route=[];let previous=null;
+  const route=[];let previous=null,previousItem=null;
   paths.forEach(item=>{
    const first=item.p.getPointAtLength(0);
    if(previous){
     const gap=Math.hypot(first.x-previous.x,first.y-previous.y);
-    if(gap>1){const link=el('path',{d:`M${previous.x} ${previous.y} C${previous.x+gap*.25} ${previous.y-gap*.2} ${first.x-gap*.25} ${first.y-gap*.2} ${first.x} ${first.y}`});svg.append(link);const length=link.getTotalLength();route.push({p:link,length,link:true});link.setAttribute('visibility','hidden');}
+    if(gap>.01){
+     const before=previousItem.p.getPointAtLength(Math.max(0,previousItem.length-4));
+     const after=item.p.getPointAtLength(Math.min(4,item.length));
+     const outgoing=Math.hypot(previous.x-before.x,previous.y-before.y)||1;
+     const incoming=Math.hypot(after.x-first.x,after.y-first.y)||1;
+     const handle=Math.max(2,Math.min(65,gap*.4));
+     const c1={x:previous.x+(previous.x-before.x)/outgoing*handle,y:previous.y+(previous.y-before.y)/outgoing*handle};
+     const c2={x:first.x-(after.x-first.x)/incoming*handle,y:first.y-(after.y-first.y)/incoming*handle};
+     const link=el('path',{d:`M${previous.x} ${previous.y} C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${first.x} ${first.y}`});svg.append(link);const length=link.getTotalLength();route.push({p:link,length,link:true});link.setAttribute('visibility','hidden');
+    }
    }
-   route.push(item);previous=item.p.getPointAtLength(item.length);
+   route.push(item);previous=item.p.getPointAtLength(item.length);previousItem=item;
   });
   const tail=el('path',{fill:'none',stroke:'#ead7aa','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'});svg.append(tail);
   const finalImage=el('image',{href:asset.src,width:asset.w,height:asset.h,opacity:0});svg.append(finalImage);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced){finalImage.setAttribute('opacity',1);tail.style.display='none';return;}
-  let total=0;route.forEach(s=>{s.start=total;total+=s.length;s.end=total;});
+  let total=0;route.forEach(s=>{s.start=total;total+=s.length;s.end=total;
+   const count=Math.max(2,Math.ceil(s.length/2));s.samples=[];
+   for(let i=0;i<=count;i++){const p=s.p.getPointAtLength(s.length*i/count);s.samples.push({x:p.x,y:p.y});}
+  });
   let start,active=0;
-  function pointAt(distance){let low=0,high=route.length-1;while(low<high){const mid=(low+high)>>1;if(route[mid].end<distance)low=mid+1;else high=mid;}const s=route[low];return s.p.getPointAtLength(Math.max(0,Math.min(s.length,distance-s.start)));}
+  function pointAt(distance){let low=0,high=route.length-1;while(low<high){const mid=(low+high)>>1;if(route[mid].end<distance)low=mid+1;else high=mid;}const s=route[low],v=Math.max(0,Math.min(1,(distance-s.start)/(s.length||1)))*(s.samples.length-1),i=Math.min(s.samples.length-2,Math.floor(v)),f=v-i,a=s.samples[i],b=s.samples[i+1];return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};}
   function tick(now){
    if(overlay.hidden)return;if(start===undefined)start=now;const t=now-start;
-   const f=Math.min(1,t/6500),e=f*f*(3-2*f),distance=e*total;
+   const duration=index===2?12000:9000;
+   const f=Math.min(1,t/duration);
+   // Short acceleration at either end, constant distance per second in between.
+   const ramp=.08,e=f<ramp?f*f/(2*ramp*(1-ramp)):f>1-ramp?1-(1-f)*(1-f)/(2*ramp*(1-ramp)):(f-ramp/2)/(1-ramp),distance=e*total;
    while(active<route.length-1&&distance>=route[active].end){const s=route[active];if(!s.link)s.p.style.strokeDashoffset=0;active++;}
    const s=route[active];if(!s.link)s.p.style.strokeDashoffset=Math.max(0,s.end-distance);
-   let d='';for(let n=0;n<=36;n++){const p=pointAt(Math.max(0,distance-95+95*n/36));d+=(n?'L':'M')+p.x+' '+p.y;}
+   const points=[];for(let n=0;n<=36;n++)points.push(pointAt(Math.max(0,distance-95+95*n/36)));
+   let d=`M${points[0].x} ${points[0].y}`;
+   for(let i=1;i<points.length-1;i++){const p=points[i],q=points[i+1];d+=`Q${p.x} ${p.y} ${(p.x+q.x)/2} ${(p.y+q.y)/2}`;}
+   const end=points[points.length-1];d+=`L${end.x} ${end.y}`;
    tail.setAttribute('d',d);tail.style.opacity=Math.min(1,f*15,(1-f)*12);
    finalImage.setAttribute('opacity',Math.max(0,(f-.9)*10));
    if(f<1)frame=requestAnimationFrame(tick);else {paths.forEach(x=>x.p.style.strokeDashoffset=0);tail.style.opacity=0;finalImage.setAttribute('opacity',1);}
