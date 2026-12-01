@@ -1,0 +1,22 @@
+.emb-zoom-image { cursor: zoom-in; }
+.emb-zoom-image:hover,
+.introduction-image:hover .emb-zoom-image,
+.feature-image--small:hover .emb-zoom-image,
+.flat-stitch-main-image:hover .emb-zoom-image,
+.eye-detail-gallery:hover .emb-zoom-image { transform: none !important; filter: none !important; }
+.emb-zoom-badges { position: absolute; inset: 0 0 auto; height: 0; z-index: 80; pointer-events: none; }
+.emb-zoom-badge { position: absolute; display: grid; place-items: center; width: 38px; height: 38px; padding: 8px; box-sizing: border-box; border: 1px solid #c2a570; border-radius: 50%; background: #100d09df; color: #e9d5ad; cursor: zoom-in; pointer-events: auto; box-shadow: 0 2px 12px #0007; }
+.emb-zoom-badge svg { width: 100%; height: 100%; }
+.emb-zoom-badge:focus-visible { outline: 2px solid #f9e6b8; outline-offset: 3px; }
+.emb-zoom-badge[hidden], .emb-zoom-lens[hidden], .emb-zoom-dialog[hidden] { display: none; }
+.emb-zoom-lens { position: fixed; z-index: 15000; width: 172px; height: 172px; box-sizing: border-box; border: 2px solid #d8bb83; border-radius: 50%; pointer-events: none; background-color: #080808; background-repeat: no-repeat; box-shadow: 0 5px 24px #0009, inset 0 0 0 3px #fff2; }
+.emb-zoom-dialog { position: fixed; inset: 0; z-index: 40000; display: flex; flex-direction: column; padding: 18px; box-sizing: border-box; background: #030303f5; color: #e0cda9; font: 15px/1.5 "Microsoft YaHei", sans-serif; }
+.emb-zoom-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 4px 0 16px; }
+.emb-zoom-name { margin: 0; font-size: 17px; font-weight: normal; }
+.emb-zoom-controls { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.emb-zoom-controls input { width: 110px; accent-color: #bc9b60; }
+.emb-zoom-close { padding: 6px 14px; border: 1px solid #a58a59; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.emb-zoom-stage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #0b0b0b; }
+.emb-zoom-large { display: block; max-width: none !important; max-height: none !important; margin: auto; object-fit: contain; }
+.emb-zoom-hint { margin: 10px 0 0; text-align: center; color: #ab9778; font-size: 12px; }
+@media(max-width:600px) { .emb-zoom-dialog { padding: 12px; } .emb-zoom-toolbar { flex-wrap: wrap; } .emb-zoom-name { width: 100%; } .emb-zoom-controls { width: 100%; justify-content: flex-end; } .emb-zoom-badge { width: 32px; height: 32px; padding: 6px; } }
