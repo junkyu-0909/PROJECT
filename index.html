@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>湘绣｜非遗交互网页</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./xiangxiu-transition/cloth-transition.css">
+  <link rel="stylesheet" href="./stitch-techniques.css">
+</head>
+<body>
+  <!-- 纯CSS针线开场 -->
+  <div class="stitch-opening" aria-hidden="true">
+    <div class="opening-curtain opening-curtain--left"></div>
+    <div class="opening-curtain opening-curtain--right"></div>
+
+    <svg
+      class="opening-thread"
+      viewBox="0 0 1200 180"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M0 95
+        C170 80 270 110 430 92
+        C560 78 670 70 790 92
+        C930 115 1040 78 1200 94"
+      />
+    </svg>
+
+    <div class="opening-needle">
+      <span class="needle-eye"></span>
+      <span class="needle-body"></span>
+    </div>
+
+    <div class="opening-light"></div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-container">
+      <a class="header-logo" href="#home">湘绣</a>
+
+      <nav class="header-navigation">
+        <ul class="main-navigation">
+          <li class="main-navigation__item">
+            <a class="main-navigation__link" href="#home">
+              首页
+            </a>
+          </li>
+
+          <li class="main-navigation__item">
+            <a class="main-navigation__link" href="#intro">
+              湘绣简介
+            </a>
+          </li>
+
+          <li class="main-navigation__item">
+            <a class="main-navigation__link" href="#craft">
+              刺绣工艺
+            </a>
+          </li>
+
+          <li class="main-navigation__item">
+            <a class="main-navigation__link" href="#works">
+              作品赏析
+            </a>
+          </li>
+
+          <li class="main-navigation__item">
+            <a class="main-navigation__link" href="#about">
+              关于我们
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首页主视觉 -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-title">
+          <img
+            class="hero-title__word hero-title__word--left"
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790234334/xiang1.webp"
+            alt="湘"
+          >
+
+         <button
+  class="hero-title__trigger"
+  id="enter-embroidery"
+  type="button"
+  aria-label="播放针线转场，进入湘绣简介"
+>
+  <img
+    class="hero-title__pattern"
+    src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233719/p1logo.webp"
+    alt="湘绣圆形纹样"
+  >
+</button>
+>
+
+          <img
+            class="hero-title__word hero-title__word--right"
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790234335/xiu2.webp"
+            alt="绣"
+          >
+        </div>
+
+        <div class="hero-slogan">
+          <p>
+            以针为笔&nbsp;&nbsp;
+            以线为墨&nbsp;&nbsp;
+            以布为纸
+          </p>
+
+          <span>
+            Using needles as pens, threads as ink,
+            and cloth as paper
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 湘绣简介 -->
+    <section class="introduction section-space" id="intro">
+      <div class="container introduction-container">
+        <div class="introduction-image">
+          <img
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233712/flower1.webp"
+            alt="湘绣花卉作品"
+          >
+        </div>
+
+        <article class="introduction-content">
+          <div class="section-heading section-heading--right">
+            <h2>湘绣简介</h2>
+            <span>Introduction</span>
+          </div>
+
+          <p>
+            湘绣是中国四大名绣（苏绣、湘绣、蜀绣、粤绣）
+            之一，是以湖南长沙为中心、带有鲜明湘楚文化特色的
+            湖南刺绣产品的总称。它起源于湖南民间刺绣，吸取了
+            苏绣和粤绣的优点而发展起来，已经有两千多年历史。
+          </p>
+
+          <p>
+            湘绣享有“绣花花生香，绣鸟可听声，绣虎会奔跑，
+            绣人能传神”的美誉。其独创的鬍毛针技艺，能让绣出
+            的狮、虎等猛兽毛发刚劲、生动自然。
+          </p>
+
+          <p>
+            Xiang embroidery is one of China's Four Great
+            Embroideries, together with Su embroidery,
+            Shu embroidery and Yue embroidery. It is a general
+            term for Hunan embroidery works with distinct
+            Xiang-Chu cultural features, centered in Changsha.
+          </p>
+
+          <p>
+            Originating from Hunan folk embroidery, it absorbed
+            the strengths of Su and Yue embroidery and has a
+            history of more than 2,000 years. Its unique hair
+            stitch technique makes lions, tigers and other
+            animals appear powerful, natural and vivid.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 刺绣工艺 -->
+    <section class="craft section-space" id="craft">
+      <div class="container craft-container">
+        <div class="section-heading section-heading--center">
+          <h2>刺绣工艺</h2>
+          <span>Embroidery Craft</span>
+        </div>
+<ul class="craft-steps">
+  <li class="craft-step">
+    <button class="craft-step__button" type="button" data-stitch="fur" aria-label="观看鬅毛针 Layered Fur Stitch 动画">
+      <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233709/logo1.webp" alt="">
+      <h3>鬅毛针</h3>
+      <span class="craft-step__en">Layered Fur Stitch</span>
+    </button>
+  </li>
+
+  <li class="craft-step">
+    <button class="craft-step__button" type="button" data-stitch="blend" aria-label="观看掺针 Blending Stitch 动画">
+      <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233711/logo2.webp" alt="">
+      <h3>掺针</h3>
+      <span class="craft-step__en">Blending Stitch</span>
+    </button>
+  </li>
+
+  <li class="craft-step">
+    <button class="craft-step__button" type="button" data-stitch="flat" aria-label="观看平针 Flat Stitch 动画">
+      <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233710/logo3.webp" alt="">
+      <h3>平针</h3>
+      <span class="craft-step__en">Flat Stitch</span>
+    </button>
+  </li>
+
+  <li class="craft-step">
+    <button class="craft-step__button" type="button" data-stitch="scatter" aria-label="观看施针 Scattered Hair Stitch 动画">
+      <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233709/logo4.webp" alt="">
+      <h3>施针</h3>
+      <span class="craft-step__en">Scattered Hair Stitch</span>
+    </button>
+  </li>
+</ul>
+        <!-- 鬍毛针 -->
+        <div class="craft-feature">
+          <article class="craft-feature__text">
+            <div class="section-heading">
+              <h2>鬍毛针</h2>
+              <span>Delicate Stitches</span>
+            </div>
+
+            <p>
+              鬍毛针是湘绣区别于其他名绣的代表性技艺之一，
+              由老艺人余振辉于20世纪60年代首创。它在湘绣
+              掺针的基础上演变而来，以粗线铺底、细线混色，
+              按照动物毛发的生长方向有规律地层层施针。
+            </p>
+
+            <p>
+              这种针法通过粗细线结合以及疏密变化，使动物
+              毛发呈现蓬松、聚散和深浅层次。丝线既能表现
+              表层毛发的质感，也能隐约显露里层斑纹，使狮、
+              虎等动物形象自然生动。
+            </p>
+
+            <p>
+              Hair stitch is one of the signature techniques
+              that distinguishes Xiang embroidery. It was
+              created by veteran craftsman Yu Zhenhui in the
+              1960s and evolved from the mixed stitch system.
+            </p>
+
+            <p>
+              Thick threads form the base while fine threads
+              blend colours and follow the natural direction
+              of animal fur. Variations in thread thickness
+              and stitch density create depth, texture and
+              lifelike movement.
+            </p>
+          </article>
+
+          <img
+            class="craft-feature__image"
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233760/tiger4.webp"
+            alt="湘绣老虎局部"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 施针规律 -->
+    <section class="feature section-space">
+      <div class="container feature-container">
+        <article class="feature-text">
+          <div class="section-heading">
+            <h2>施针规律</h2>
+            <span>Painting with Threads</span>
+          </div>
+
+          <p>
+            鬍毛针施绣时需要顺着动物毛发的自然走向运针，
+            通过粗线铺底、细线混色和层层叠加来塑造毛发。
+            针脚根据毛发的疏密、粗细与明暗灵活变化，
+            使丝线呈现自然的聚散关系。
+          </p>
+
+          <p>
+            粗线首先铺出毛发根部，形成蓬松的基础；
+            细线随后按照毛路逐层加入，在保留底层颜色的
+            同时完成色彩过渡。最后将线头隐藏，使毛发
+            走向保持连贯、自然。
+          </p>
+
+          <p>
+            Hair stitch follows the natural growth direction
+            of animal fur. Thick threads create a loose base,
+            while fine threads are layered gradually to blend
+            colours and reveal the texture beneath.
+          </p>
+
+          <p>
+            By changing thread thickness and stitch density,
+            the embroidery develops depth, movement and a
+            three-dimensional quality while keeping the
+            surface smooth and refined.
+          </p>
+        </article>
+
+        <div class="feature-image feature-image--small">
+          <img
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233776/%E7%BB%A3%E8%8A%B12.webp"
+            alt="白色湘绣花卉"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 掺针法 -->
+    <section class="artisan section-space">
+      <div class="container artisan-container">
+        <div class="artisan-media">
+          <div class="section-heading artisan-heading">
+            <h2>掺针法</h2>
+            <span>Mixed Straight Stitch</span>
+          </div>
+
+          <video class="artisan-image" controls>
+            <source
+              src="https://res.cloudinary.com/rvg8nhpp/video/upload/v1790235232/Video1.webm"
+              type="video/mp4"
+            >
+            
+          </video>
+
+          <div class="artisan-description">
+            <p>
+              掺针是湘绣标志性的平绣针法，由李仪徽改良创立。
+              运针时采用长短错落的针脚，深浅不同的色线互相
+              穿插搭接，针迹隐藏在丝线下方，从而实现平滑的
+              色彩渐变和自然晕染。
+            </p>
+
+            <p>
+              针脚交接处不宜搭线过长。掺针可分为内掺和外掺，
+              又衍生出接掺针、拗掺针、挖掺针、直掺、横掺和
+              斜掺等变化。它常用于表现花瓣、叶片、山石以及
+              人物肌肤的明暗层次。
+            </p>
+
+            <p>
+              Mixed Straight Stitch is a signature stitch of
+              Hunan embroidery, refined by Li Yihui. It uses
+              staggered long and short stitches, allowing
+              threads of different shades to overlap and
+              create smooth colour gradations.
+            </p>
+
+            <p>
+              The technique includes inner, outer, continuous,
+              curved, vertical, horizontal and diagonal
+              variations. It is widely used for petals, leaves,
+              rocks and human skin, contributing to the
+              realistic character of Hunan embroidery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平针法 -->
+    <section class="flat-stitch-section" id="flat-stitch">
+      <div class="flat-stitch-container">
+        <div class="flat-stitch-title">
+          <h2>平针法</h2>
+          <p>Flat Stitch</p>
+        </div>
+
+        <!-- 第一排 -->
+        <div class="flat-stitch-top">
+          <div class="flat-stitch-introduction">
+            <p>
+              平针是中国四大刺绣中最基础、使用范围最广的
+              平绣针法，也是湘绣体系中的入门针法。许多复杂
+              针法都是由平针逐渐演变而来。
+            </p>
+
+            <p>
+              平针的核心要求是针脚平铺、线条平行以及绣面
+              平整均匀。起针与落针需要保持在纹样轮廓内，
+              每一针的长短基本一致，丝线紧密排列但不相互
+              重叠。
+            </p>
+
+            <p class="flat-stitch-english">
+              Flat Stitch is the most basic and widely used
+              flat embroidery stitch. It also serves as an
+              introductory stitch in Hunan embroidery.
+            </p>
+
+            <p class="flat-stitch-english">
+              Its core requirement is flat stitches and
+              parallel threads that form an even surface.
+              Thread direction follows the shape and structure
+              of the embroidered subject.
+            </p>
+          </div>
+
+          <div class="flat-stitch-main-image">
+            <img
+              src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233728/%E5%B9%B3%E9%92%88%E7%BB%A33.webp"
+              alt="平针法孔雀花卉湘绣作品"
+            >
+          </div>
+        </div>
+
+        <!-- 第二排 -->
+        <div class="flat-stitch-bottom">
+          <ul class="flat-stitch-gallery">
+            <li>
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233783/%E5%B9%B3%E9%92%881.webp"
+                alt="蓝色平针法纹样"
+              >
+            </li>
+
+            <li>
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233763/%E5%B9%B3%E9%92%882.webp"
+                alt="紫色平针法纹样"
+              >
+            </li>
+          </ul>
+
+          <div class="flat-stitch-description">
+            <p>
+              平针可以分为直平针、横平针和斜平针三类。
+              直平针纵向走线，横平针横向走线，斜平针
+              沿斜线方向铺线。
+            </p>
+
+            <p>
+              平针不擅长表现柔和而复杂的渐变，更适合
+              衣物底色、墙体、平面花叶以及器物底色等
+              造型简洁、色彩平整的区域。
+            </p>
+
+            <p class="flat-stitch-english">
+              Flat stitch has three main types: vertical,
+              horizontal and diagonal. It is most suitable
+              for solid, flat areas rather than soft colour
+              gradients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游针绣 -->
+    <section class="eye-detail section-space">
+      <div class="container eye-detail-container">
+        <article class="eye-detail-content">
+          <div class="section-heading">
+            <h2>游针绣</h2>
+            <span>Wandering Stitch</span>
+          </div>
+
+          <p>
+            游针是湘绣重要的写实类平绣针法，属于掺针体系
+            的衍生针法，也常被称为“游掺针”。它的核心特点
+            是顺着物象形态灵活转弯、连贯运针，并在行针过程
+            中完成颜色混合。
+          </p>
+
+          <p>
+            游针以接掺针为基础，针路跟随物体的起伏和转折
+            灵活变化。在转弯处缩短针脚，使绣面保持平整，
+            同时避免丝线交叉和堆叠。每层丝线相互衔接，
+            从而形成自然的色彩过渡。
+          </p>
+
+          <p>
+            Wandering Stitch is a realistic flat embroidery
+            technique derived from the mixed stitch system.
+            Its needle path bends freely along the contours
+            and curved surfaces of the subject.
+          </p>
+
+          <p>
+            Stitches are shortened at sharp turns to maintain
+            a smooth surface. Layers of silk interlock
+            gradually, creating natural colour transitions
+            and subtle changes between light and shadow.
+          </p>
+        </article>
+
+        <div class="eye-detail-gallery">
+          <img
+            class="eye-detail-image"
+            src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233749/%E6%97%8B%E6%B8%B8%E9%92%881.webp"
+            alt="湘绣虎眼细节"
+          >
+
+          <img
+            class="eye-detail-image eye-detail-image--detail"
+            src="https://res.cloudinary.com/h1q1qbi4/image/upload/v1795435698/%E6%97%8B%E6%B8%B8%E9%92%882.webp"
+            alt="旋游针毛发针脚细节"
+          >
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- 作品赏析 -->
+    <section class="works section-space" id="works">
+      <img
+        class="works-banner"
+        src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233714/7.webp"
+        alt="国风建筑与山水装饰横幅"
+      >
+
+      <div class="container works-container">
+        <div class="section-heading">
+          <h2>作品赏析</h2>
+          <span>Works Appreciation</span>
+        </div>
+
+        <p class="works-tip">
+          按住横向滑动，依次欣赏湘绣作品&nbsp;&nbsp;→
+        </p>
+
+        <div
+          class="works-slider"
+          aria-label="湘绣作品横向画廊"
+        >
+          <!-- 作品一 -->
+          <article class="work-card">
+            <a
+  class="work-card__image-wrap"
+  href="#work-image-1"
+  aria-label="点击查看梅花鹿作品大图"
+>
+  <img
+    src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233775/%E6%B8%85%E6%A2%85%E8%8A%B1%E9%B9%BF%E5%9B%BE_%E9%A5%AE%E9%A9%AC%E5%9B%BE%E7%BB%A3%E5%B1%8F.webp"
+    alt="清湘绣梅花鹿作品"
+  >
+</a>
+
+            <div class="work-card__content">
+              <span class="work-card__number">NO.01</span>
+
+              <h3>清 湘绣素底缎地“梅花鹿”</h3>
+
+              <p>
+                作品采用中国画构图，以细密劈丝和掺针
+                表现鹿的皮毛、明暗与立体感。棕、白、
+                黑、草绿等色过渡自然，鹿身斑点与芦草
+                纹理层次丰富。
+              </p>
+
+              <p class="work-card__en">
+                Fine split silk and mixed stitches create
+                smooth colour transitions and a vivid sense
+                of volume.
+              </p>
+            </div>
+          </article>
+
+          <!-- 作品二 -->
+          <article class="work-card">
+            <div
+              class="work-card__image-wrap
+              work-card__image-wrap--portrait"
+            >
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233730/%E6%B8%85%E6%9C%AB_%E6%A1%83%E6%BA%90%E5%88%BA%E7%BB%A3_%E7%8C%B4.webp"
+                alt="清末桃源刺绣猴"
+              >
+            </div>
+
+            <div class="work-card__content">
+              <span class="work-card__number">NO.02</span>
+
+              <h3>清末 桃源刺绣猴</h3>
+
+              <p>
+                作品以花枝与灵猴构成圆形画面，色彩清雅，
+                动物姿态活泼。细密针脚兼顾毛发质感与
+                花叶层次，呈现传统民间刺绣的生动趣味。
+              </p>
+
+              <p class="work-card__en">
+                A lively monkey and flowering branch form
+                a graceful circular composition.
+              </p>
+            </div>
+          </article>
+
+          <!-- 作品三 -->
+          <article class="work-card">
+            <div class="work-card__image-wrap">
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233746/%E6%B8%85%E6%9C%AB_%E6%A1%83%E6%BA%90%E5%88%BA%E7%BB%A3%E5%AD%94%E9%9B%80.webp"
+                alt="清末桃源刺绣孔雀"
+              >
+            </div>
+
+            <div class="work-card__content">
+              <span class="work-card__number">NO.03</span>
+
+              <h3>清末 桃源刺绣孔雀</h3>
+
+              <p>
+                孔雀与牡丹相互映衬，羽尾以层层排线
+                表现结构，花瓣通过深浅色线形成柔和
+                变化，画面具有吉祥华美的传统寓意。
+              </p>
+
+              <p class="work-card__en">
+                Layered stitches articulate the peacock
+                feathers beside richly coloured peonies.
+              </p>
+            </div>
+          </article>
+
+          <!-- 作品四 -->
+          <article class="work-card">
+            <div
+              class="work-card__image-wrap
+              work-card__image-wrap--portrait"
+            >
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233737/%E8%B1%B9.webp"
+                alt="湘绣豹作品"
+              >
+            </div>
+
+            <div class="work-card__content">
+              <span class="work-card__number">NO.04</span>
+
+              <h3>湘绣豹</h3>
+
+              <p>
+                作品强调豹纹、毛发和眼神的写实表现。
+                丝线顺着身体结构铺陈，在细腻与力量
+                之间形成湘绣动物题材特有的张力。
+              </p>
+
+              <p class="work-card__en">
+                Directional silk stitches render the
+                leopard's markings, fur and alert expression.
+              </p>
+            </div>
+          </article>
+
+          <!-- 作品五 -->
+          <article class="work-card">
+            <div
+              class="work-card__image-wrap
+              work-card__image-wrap--portrait"
+            >
+              <img
+                src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233761/%E5%B9%B4%E5%B9%B4%E6%9C%89%E4%BD%99%E5%B9%B4%E5%B9%B4%E4%B9%90.webp"
+                alt="年年有余年年乐作品"
+              >
+            </div>
+
+            <div class="work-card__content">
+              <span class="work-card__number">NO.05</span>
+
+              <h3>年年有余年年乐</h3>
+
+              <p>
+                鱼、荷花与水墨意趣结合，借“鱼”与“余”
+                的谐音寄托丰足吉祥的愿望。黑白墨色与
+                淡彩丝线相互映照，气韵清雅。
+              </p>
+
+              <p class="work-card__en">
+                Fish and lotus motifs convey wishes for
+                abundance in an ink-inspired composition.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="about">
+    <div class="footer-container">
+      <p>湖南湘绣  |  交互设计及可用性  |  TEL:19234563284  |  湖南湘绣博物馆</p>
+      <p>姓名：何婧  |  学号：202430116069  </p>
+    </div>
+  </footer>
+  <script src="./xiangxiu-transition/stitch-data.js"></script>
+  <script src="./xiangxiu-transition/english-paths.js"></script>
+  <script src="./xiangxiu-transition/cloth-transition.js"></script>
+</body>
+</html>
+<script src="./stitch-techniques.js"></script>
