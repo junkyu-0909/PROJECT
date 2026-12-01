@@ -1,0 +1,31 @@
+@font-face {
+  font-family: "XiangMaShanZheng";
+  src: url("./fonts/MaShanZheng-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "XiangZcoolXiaoWei";
+  src: url("./fonts/ZCOOLXiaoWei-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 导航栏和正文中文标题 */
+.header .header-logo,
+.header .main-navigation__link,
+main h2,
+main h3,
+.emb-logo-heading h2 {
+  font-family: "XiangMaShanZheng", "KaiTi", serif;
+  font-weight: 400;
+}
+
+/* 首页中文标语 */
+.hero .hero-slogan p:first-child {
+  font-family: "XiangZcoolXiaoWei", "SimSun", serif;
+  font-weight: 400;
+}
