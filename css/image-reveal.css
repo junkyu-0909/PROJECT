@@ -1,0 +1,12 @@
+/* 使用独立 translate 属性，兼容原有图片的 transform 和放大镜样式。 */
+.emb-image-reveal {
+  animation: embImageReveal .8s cubic-bezier(.22, 1, .36, 1) both;
+  will-change: translate, opacity;
+}
+@keyframes embImageReveal {
+  from { opacity: .15; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .emb-image-reveal { animation: none; }
+}
