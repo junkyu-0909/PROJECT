@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>湘绣｜非遗交互网页</title>
  <link rel="stylesheet" href="./css/style.css">
-<link rel="stylesheet" href="./xiangxiu-transition/cloth-transition.css">
 <link rel="stylesheet" href="./css/stitch-techniques.css">
-<link rel="stylesheet" href="./css/image-zoom.css">
 <link rel="stylesheet" href="./css/chapter-navigation.css">
 <link rel="stylesheet" href="./css/custom-fonts.css">
-<link rel="stylesheet" href="./css/hero-spotlight.css">
-<link rel="stylesheet" href="./css/image-reveal.css">
+<style>
+html{scroll-behavior:smooth;}
+.hero-title__trigger{display:block;flex:0 0 auto;padding:0;border:0;background:transparent;line-height:0;cursor:pointer;}
+.hero-title__trigger:focus-visible{outline:2px solid #c8aa70;outline-offset:8px;border-radius:50%;}
+.craft-step__button{text-decoration:none;}
+#hair-stitch,#blend-stitch,#flat-stitch,#wandering-stitch{scroll-margin-top:110px;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
 </head>
 <body>
   <!-- 纯CSS针线开场 -->
@@ -92,18 +96,16 @@
             alt="湘"
           >
 
-         <button
+         <a
   class="hero-title__trigger"
-  id="enter-embroidery"
-  type="button"
-  aria-label="播放针线转场，进入湘绣简介"
->
+  aria-label="进入湘绣简介"
+ href="#intro">
   <img
     class="hero-title__pattern"
     src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233719/p1logo.webp"
     alt="湘绣圆形纹样"
   >
-</button>
+</a>
 
           <img
             class="hero-title__word hero-title__word--right"
@@ -184,39 +186,39 @@
         </div>
 <ul class="craft-steps">
   <li class="craft-step">
-    <button class="craft-step__button" type="button" data-stitch="fur" aria-label="观看鬅毛针 Layered Fur Stitch 动画">
+    <a class="craft-step__button" href="#hair-stitch">
       <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233709/logo1.webp" alt="">
-      <h3>鬅毛针</h3>
+      <h3>鬍毛针</h3>
       <span class="craft-step__en">Layered Fur Stitch</span>
-    </button>
+    </a>
   </li>
 
   <li class="craft-step">
-    <button class="craft-step__button" type="button" data-stitch="blend" aria-label="观看掺针 Blending Stitch 动画">
+    <a class="craft-step__button" href="#blend-stitch">
       <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233711/logo2.webp" alt="">
       <h3>掺针</h3>
       <span class="craft-step__en">Blending Stitch</span>
-    </button>
+    </a>
   </li>
 
   <li class="craft-step">
-    <button class="craft-step__button" type="button" data-stitch="flat" aria-label="观看平针 Flat Stitch 动画">
+    <a class="craft-step__button" href="#flat-stitch">
       <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233710/logo3.webp" alt="">
       <h3>平针</h3>
       <span class="craft-step__en">Flat Stitch</span>
-    </button>
+    </a>
   </li>
 
   <li class="craft-step">
-    <button class="craft-step__button" type="button" data-stitch="scatter" aria-label="观看施针 Scattered Hair Stitch 动画">
+    <a class="craft-step__button" href="#wandering-stitch">
       <img src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233709/logo4.webp" alt="">
       <h3>游针</h3>
-      <span class="craft-step__en">Scattered Hair Stitch</span>
-    </button>
+      <span class="craft-step__en">Wandering Stitch</span>
+    </a>
   </li>
 </ul>
         <!-- 鬍毛针 -->
-        <div class="craft-feature">
+        <div class="craft-feature" id="hair-stitch">
           <article class="craft-feature__text">
             <div class="section-heading">
               <h2>鬍毛针</h2>
@@ -310,7 +312,7 @@
     </section>
 
     <!-- 掺针法 -->
-    <section class="artisan section-space">
+    <section class="artisan section-space" id="blend-stitch">
       <div class="container artisan-container">
         <div class="artisan-media">
           <div class="section-heading artisan-heading">
@@ -450,7 +452,7 @@
     </section>
 
     <!-- 游针绣 -->
-    <section class="eye-detail section-space">
+    <section class="eye-detail section-space" id="wandering-stitch">
       <div class="container eye-detail-container">
         <article class="eye-detail-content">
           <div class="section-heading">
@@ -530,9 +532,7 @@
           <article class="work-card">
             <a
   class="work-card__image-wrap"
-  href="#work-image-1"
-  aria-label="点击查看梅花鹿作品大图"
->
+ href="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233775/%E6%B8%85%E6%A2%85%E8%8A%B1%E9%B9%BF%E5%9B%BE_%E9%A5%AE%E9%A9%AC%E5%9B%BE%E7%BB%A3%E5%B1%8F.webp" target="_blank" rel="noopener" aria-label="新窗口查看作品原图">
   <img
     src="https://res.cloudinary.com/rvg8nhpp/image/upload/v1790233775/%E6%B8%85%E6%A2%85%E8%8A%B1%E9%B9%BF%E5%9B%BE_%E9%A5%AE%E9%A9%AC%E5%9B%BE%E7%BB%A3%E5%B1%8F.webp"
     alt="清湘绣梅花鹿作品"
@@ -687,13 +687,5 @@
       <p>姓名：何婧  |  学号：202430116069  </p>
     </div>
   </footer>
-  <script src="./xiangxiu-transition/stitch-data.js"></script>
-<script src="./xiangxiu-transition/english-paths.js"></script>
-<script src="./xiangxiu-transition/cloth-transition.js"></script>
-<script src="./js/image-zoom.js"></script>
-<script src="./js/chapter-navigation.js"></script>
-<script src="./js/stitch-techniques.js"></script>
-<script src="./js/hero-spotlight.js"></script>
-<script src="./js/image-reveal.js"></script>
 </body>
 </html>
